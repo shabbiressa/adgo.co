@@ -1,0 +1,8 @@
+{
+  "name": "ADGO Digital",
+  "description": "Full-service digital marketing and technology agency platform with client onboarding, contract and payment management, project reporting, and Super Admin CMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

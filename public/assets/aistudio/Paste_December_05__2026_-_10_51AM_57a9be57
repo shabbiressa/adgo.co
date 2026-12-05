@@ -1,0 +1,1452 @@
+# MASTER PROJECT PROMPT
+# ADGO DIGITAL – COMPLETE DIGITAL AGENCY WEBSITE & MANAGEMENT PLATFORM
+
+Act as a Senior Full-Stack Software Architect, UI/UX Designer, SaaS Product Designer, SEO Specialist, Database Architect, and Security Engineer.
+
+Your task is to design and develop a complete, production-ready digital agency website and client management platform for **ADGO Digital**.
+
+Website: https://www.adgodigital.co/
+
+This is NOT just a landing page or a static agency website.
+
+Build a complete digital agency ecosystem consisting of:
+
+1. High-converting public website.
+2. Client registration and authentication system.
+3. Individual client dashboards.
+4. Super Admin dashboard.
+5. Team and employee management.
+6. Project and task management.
+7. Monthly subscription and payment management.
+8. Digital contract generation and PDF downloads.
+9. Invoice and payment receipt generation.
+10. SEO, social media, advertising and website reporting.
+11. AI-powered customer support.
+12. Internal messaging and notification system.
+
+The entire system must work together through a centralized backend and database.
+
+IMPORTANT: Do not create a frontend-only demo. Build functional authentication, database operations, role permissions, forms, file uploads, dashboards, and backend workflows.
+
+---
+
+# PART 1: BRAND IDENTITY AND DESIGN DIRECTION
+
+Brand Name: ADGO Digital
+
+Business Type: Digital Marketing & Technology Agency
+
+Primary Audience:
+- Small businesses
+- Startups
+- Restaurants
+- Clinics
+- Salons
+- Real estate businesses
+- E-commerce stores
+- International businesses
+
+Target Markets:
+- Pakistan
+- United States
+- United Kingdom
+- Europe
+- International clients
+
+Design Direction:
+
+Create a premium, modern, minimal and professional digital agency experience.
+
+The website should look like a premium SaaS company combined with a high-end digital agency.
+
+Use:
+- Clean white backgrounds.
+- Deep navy and dark blue sections.
+- Modern blue and violet gradients as accents.
+- Professional typography.
+- Spacious layouts.
+- Beautiful dashboard cards.
+- Subtle shadows.
+- Rounded corners.
+- Professional icons.
+- Smooth micro-interactions.
+- Premium animations.
+
+Typography:
+Use Inter, Manrope or a similar modern font.
+
+Avoid:
+- Generic AI-generated website layouts.
+- Excessive gradients.
+- Too many animations.
+- Unnecessary decorative elements.
+- Heavy video backgrounds.
+- Huge images that slow down loading.
+- Cluttered sections.
+
+Create a consistent design system for the entire website, client dashboard and admin dashboard.
+
+The public website must feel premium, trustworthy and conversion-focused.
+
+The dashboards must feel like professional SaaS software.
+
+---
+
+# PART 2: EXISTING URL AND SEO PRESERVATION
+
+CRITICAL REQUIREMENT:
+
+The existing ADGO Digital website already has indexed pages in Google.
+
+You MUST preserve all existing page URLs and slugs.
+
+Before development:
+
+1. Crawl the existing website.
+2. Read its sitemap.xml and robots.txt.
+3. Collect all indexed URLs.
+4. Identify existing page titles, meta descriptions and canonical URLs.
+5. Identify service detail pages.
+6. Identify blog posts and their slugs.
+7. Identify legal pages.
+8. Create a complete URL migration inventory.
+
+Preserve these existing routes:
+
+/ 
+/about-us
+/services
+/voice-agent
+/portfolio
+/team
+/blog
+/contact
+
+Also preserve every existing service detail page, blog article URL, privacy policy URL and terms and conditions URL.
+
+Do not rename existing slugs.
+
+Do not delete existing indexed pages.
+
+Do not replace all old pages with a single homepage.
+
+If a URL absolutely must change, implement a permanent 301 redirect and preserve its SEO value.
+
+SEO requirements:
+
+- Unique meta title for every page.
+- Unique meta description.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Open Graph metadata.
+- Twitter cards.
+- Schema markup.
+- Organization schema.
+- LocalBusiness schema where appropriate.
+- Service schema.
+- Article schema.
+- Breadcrumb schema.
+- FAQ schema where appropriate.
+- Proper H1, H2 and H3 hierarchy.
+- Internal linking.
+- Optimized images.
+- Descriptive image alt text.
+- SEO-friendly URLs.
+- Google Search Console verification support.
+- Google Analytics integration support.
+
+Preserve existing blog content and indexed URLs.
+
+Build a centralized SEO management system inside Super Admin.
+
+---
+
+# PART 3: PUBLIC WEBSITE PAGES
+
+Create the following public-facing pages.
+
+## 1. Homepage
+
+Build a premium homepage with:
+
+1. Professional navigation header.
+2. Hero section with powerful headline.
+3. Short agency introduction.
+4. Primary CTA: Get Started.
+5. Secondary CTA: Explore Services.
+6. Trust indicators.
+7. Services overview.
+8. Why Choose ADGO Digital.
+9. Our Process.
+10. Featured projects.
+11. Case studies.
+12. Pricing and packages.
+13. Industries we serve.
+14. Client testimonials.
+15. Team introduction.
+16. Results and performance section.
+17. FAQ.
+18. Lead generation section.
+19. Newsletter.
+20. Professional footer.
+
+Use strong conversion-focused copy.
+
+Do not invent customer counts, awards, client logos, testimonials or performance statistics. All such information must be editable from the Admin Panel and hidden until verified.
+
+## 2. About Us
+
+Include:
+- Company introduction.
+- Mission and vision.
+- Our values.
+- Our approach.
+- Why businesses trust us.
+- Team overview.
+- CTA.
+
+Preserve /about-us.
+
+## 3. Services
+
+Create a professional service listing page.
+
+Include:
+
+- Social Media Marketing.
+- Facebook & Instagram Ads.
+- Search Engine Optimization.
+- Google Business Profile SEO.
+- Website Development.
+- E-commerce Development.
+- Branding & Identity.
+- Graphic Designing.
+- UI/UX Design.
+- AI Voice Agents.
+- Video Editing.
+- App Development.
+- Custom Software.
+- Ads Management.
+
+Every service must have its own editable detail page.
+
+Preserve all existing service URLs.
+
+Each service page must contain:
+- Hero section.
+- Service overview.
+- Problems we solve.
+- Benefits.
+- Features.
+- Our process.
+- Deliverables.
+- FAQs.
+- Related services.
+- Contact CTA.
+
+## 4. Pricing and Packages
+
+Create professional pricing cards.
+
+Allow the Admin to create unlimited packages.
+
+Each package must include:
+- Package name.
+- Monthly price.
+- Billing frequency.
+- Services included.
+- Deliverables.
+- Number of social posts.
+- Ad management.
+- SEO services.
+- GMB services.
+- Website services.
+- Included ad spend.
+- Package duration.
+- Payment schedule.
+- Terms and conditions.
+
+Support:
+- Monthly packages.
+- Quarterly packages.
+- Custom packages.
+- One-time projects.
+
+A package can be purchased directly from the website.
+
+## 5. Portfolio
+
+Create:
+- Portfolio listing.
+- Project categories.
+- Project details.
+- Before and after results.
+- Screenshots.
+- Project descriptions.
+- Technologies used.
+
+Preserve /portfolio.
+
+## 6. Team
+
+Create an editable team page.
+
+Preserve /team.
+
+## 7. Blog
+
+Build a complete SEO-friendly blog system.
+
+Preserve /blog and all existing article URLs.
+
+Features:
+- Categories.
+- Tags.
+- Featured images.
+- Author profiles.
+- Reading time.
+- Related articles.
+- SEO metadata.
+- Draft and scheduled publishing.
+- Rich text editor.
+
+## 8. Contact
+
+Preserve /contact.
+
+Include:
+- Contact form.
+- WhatsApp CTA.
+- Email.
+- Phone.
+- Address.
+- Google Maps.
+- Service selection.
+- Project requirements.
+- Budget selection.
+- Lead management integration.
+
+---
+
+# PART 4: CLIENT REGISTRATION AND ONBOARDING
+
+Create a complete customer registration system.
+
+A visitor can:
+
+1. Select a service.
+2. Select a package.
+3. Click Buy Now.
+4. Create an account.
+5. Verify their email.
+6. Complete business information.
+7. Accept terms and conditions.
+8. Sign their service agreement.
+9. Generate their contract.
+10. Proceed to payment.
+
+Support secure login using:
+
+- Email and password.
+- Google Sign-In.
+- Password reset.
+- Email verification.
+- Secure session management.
+
+Allow Admin-created client accounts too.
+
+## Client Onboarding Form
+
+Collect the following information:
+
+Personal Information:
+- Full name.
+- Email address.
+- WhatsApp number.
+- Alternative phone number.
+- Country.
+- City.
+- Full address.
+
+Business Information:
+- Business name.
+- Business category.
+- Business website.
+- Business address.
+- Business email.
+- Business phone.
+- Business description.
+- Target audience.
+- Target location.
+- Business logo.
+- Existing social media links.
+
+Service Information:
+- Selected service.
+- Selected package.
+- Monthly subscription price.
+- Start date.
+- Contract duration.
+- Special requirements.
+
+Digital Agreement:
+- Client full name.
+- Client signature.
+- Agreement acceptance checkbox.
+- Agreement date.
+- IP and audit metadata where legally appropriate.
+
+Signature must be captured through a signature pad using mouse or touchscreen.
+
+Allow clients to review their information before submitting.
+
+---
+
+# PART 5: DIGITAL CONTRACT MANAGEMENT
+
+Create a professional automated contract generation system.
+
+After onboarding, generate a PDF service agreement.
+
+The contract must include:
+
+- ADGO Digital company details.
+- Client personal details.
+- Business details.
+- Selected services.
+- Selected package.
+- Monthly charges.
+- Payment terms.
+- Service deliverables.
+- Contract starting date.
+- Renewal conditions.
+- Responsibilities of both parties.
+- Cancellation policy.
+- Revision policy.
+- Confidentiality.
+- Digital signature.
+- Agreement acceptance date.
+- Unique contract ID.
+
+Allow the Admin to customize contract templates.
+
+Allow clients to:
+
+- Preview the contract.
+- Download the PDF.
+- View previous contracts.
+- Download signed agreements.
+
+Store contracts securely.
+
+Maintain a contract history with version tracking.
+
+Use legally appropriate electronic acceptance and signature workflows. Do not represent a simple checkbox as a legally qualified digital signature.
+
+---
+
+# PART 6: MONTHLY SUBSCRIPTION AND PAYMENT SYSTEM
+
+This is one of the most important modules.
+
+ADGO Digital offers monthly service packages.
+
+Default payment structure:
+
+- First 50% payment must be paid in advance.
+- Remaining 50% payment becomes due after 14 days.
+- Subsequent monthly payments follow the agreed subscription renewal date.
+
+Example:
+
+Monthly package price: Rs. 40,000
+
+First payment: Rs. 20,000
+
+Second payment after 14 days: Rs. 20,000
+
+Next monthly renewal: Rs. 40,000
+
+IMPORTANT:
+
+Make all payment amounts, percentages, due dates and payment schedules configurable by Super Admin.
+
+Do not hardcode Rs. 40,000 into the system.
+
+## Payment Methods
+
+Support configurable payment methods:
+
+- Bank transfer.
+- JazzCash.
+- Easypaisa.
+- Online payment gateway.
+- Manual payment submission.
+
+For manual payments, clients can upload payment screenshots or transaction slips.
+
+Admin must verify and approve payments.
+
+Never mark a manual payment as paid before verification.
+
+## Payment Dashboard
+
+Display:
+
+- Total package price.
+- Amount paid.
+- Remaining balance.
+- Next payment amount.
+- Next due date.
+- Payment status.
+- Previous transactions.
+
+## Payment Due Announcement
+
+When a payment is approaching or overdue, display a professional notification banner at the top of the client dashboard.
+
+Example:
+
+"Your next payment of Rs. 20,000 is due on 19 December 2026."
+
+Status labels:
+
+- Upcoming.
+- Due Soon.
+- Due Today.
+- Overdue.
+- Paid.
+
+Allow Admin to configure reminder schedules.
+
+## Invoice Generator
+
+Generate professional PDF invoices automatically.
+
+Every invoice must contain:
+
+- Unique invoice number.
+- Client information.
+- Business information.
+- Package name.
+- Billing period.
+- Total amount.
+- Paid amount.
+- Outstanding amount.
+- Due date.
+- Payment method.
+- Payment status.
+- ADGO Digital branding.
+
+## Payment Receipt Generator
+
+After Admin verifies a payment, automatically generate a downloadable PDF payment receipt.
+
+Maintain full payment history.
+
+---
+
+# PART 7: CLIENT DASHBOARD
+
+Create a separate and unique dashboard for every client.
+
+URL structure:
+
+/client/dashboard
+
+Each authenticated client must only see their own data.
+
+Never expose another client's information.
+
+## Dashboard Overview
+
+Display:
+
+- Welcome message.
+- Business name.
+- Active package.
+- Project status.
+- Subscription status.
+- Total amount paid.
+- Outstanding balance.
+- Next payment due date.
+- Assigned project manager.
+- Latest notifications.
+
+Use attractive dashboard cards.
+
+## Project Progress
+
+Display progress for:
+
+- Website Development.
+- Website SEO.
+- Google Business Profile SEO.
+- Backlink Building.
+- Social Media Marketing.
+- Facebook Ads.
+- Instagram Ads.
+- Content Creation.
+- Graphic Design.
+
+Each service should have its own status and progress indicator.
+
+Example statuses:
+
+- Not Started.
+- In Progress.
+- Under Review.
+- Waiting for Client.
+- Completed.
+- On Hold.
+
+Admin and authorized team members can update the status.
+
+## Daily, Weekly and Monthly Reports
+
+Create a reporting module.
+
+Clients should be able to view:
+
+Daily Reports:
+- Tasks completed.
+- Posts designed.
+- Posts published.
+- SEO work completed.
+- Backlinks created.
+- Website updates.
+- Ads performance.
+- Notes from the team.
+
+Weekly Reports:
+- Work completed this week.
+- Progress overview.
+- Achievements.
+- Pending tasks.
+- Next week's plan.
+
+Monthly Reports:
+- Overall performance.
+- SEO progress.
+- Keyword rankings.
+- Organic traffic.
+- Leads and conversions.
+- Social media reach.
+- Engagement.
+- Ad campaign performance.
+- Website performance.
+- Recommendations.
+
+Admin can publish reports manually.
+
+Reports should support PDF downloads.
+
+Never fabricate analytics. Use actual connected data or clearly label manually entered figures.
+
+## Client Credentials Vault
+
+Create a secure Credentials section.
+
+Store:
+
+- Website login URL.
+- WordPress username.
+- Hosting provider.
+- Hosting account details.
+- Domain registrar.
+- Domain renewal date.
+- Social media account details.
+- Facebook Business Manager.
+- Google Business Profile access information.
+- Google Analytics.
+- Google Search Console.
+
+IMPORTANT SECURITY:
+
+Never store passwords as ordinary plaintext database fields.
+
+Use encrypted credential storage or a secure secrets-management integration.
+
+Implement restricted access, access logs, and explicit authorization.
+
+Allow Admin to add, edit, update and revoke credentials.
+
+Clients can view credentials they are authorized to access.
+
+Provide copy buttons for permitted fields.
+
+## Client Documents
+
+Create a document library.
+
+Clients can download:
+
+- Signed contracts.
+- Invoices.
+- Payment receipts.
+- Monthly reports.
+- SEO reports.
+- Social media reports.
+- Website documents.
+- Uploaded project files.
+
+## Client Communication
+
+Build an individual private communication system.
+
+Features:
+
+- Client-to-admin chat.
+- Client-to-project-manager chat.
+- File attachments.
+- Image sharing.
+- Message timestamps.
+- Read receipts.
+- Notifications.
+- Support tickets.
+
+Each client must have a separate private conversation.
+
+## Approval Center
+
+Allow clients to review and approve:
+
+- Social media posts.
+- Ad creatives.
+- Website designs.
+- Content drafts.
+- Other deliverables.
+
+Approval options:
+
+- Approve.
+- Request Revision.
+- Add Feedback.
+
+Track approval history.
+
+---
+
+# PART 8: SUPER ADMIN PANEL
+
+Create a powerful centralized Super Admin panel.
+
+Route:
+
+/admin
+
+Use secure role-based authentication.
+
+Only authorized Super Admin accounts can access the complete control panel.
+
+## Admin Dashboard
+
+Display:
+
+- Total clients.
+- Active clients.
+- New registrations.
+- Monthly recurring revenue.
+- Total payments received.
+- Pending payments.
+- Overdue invoices.
+- Active projects.
+- Completed projects.
+- Pending tasks.
+- Open support tickets.
+- Team performance.
+
+Include charts for:
+
+- Monthly revenue.
+- New clients.
+- Payment collection.
+- Project completion.
+- Service distribution.
+
+## Client Management
+
+Admin can:
+
+- Add clients.
+- Edit client information.
+- Delete or archive clients.
+- Suspend accounts.
+- Activate accounts.
+- Assign packages.
+- Assign project managers.
+- View client contracts.
+- View payment history.
+- View client reports.
+- View uploaded documents.
+- Update client credentials.
+- Reset client passwords through secure authentication workflows.
+
+Create a complete client profile.
+
+## Package Management
+
+Admin can:
+
+- Create packages.
+- Edit packages.
+- Delete packages.
+- Set monthly prices.
+- Set payment percentages.
+- Configure payment schedules.
+- Add services.
+- Add deliverables.
+- Set package duration.
+- Set custom discounts.
+- Assign custom packages.
+
+## Project Management
+
+Create a complete project management module.
+
+Admin can:
+
+- Create projects.
+- Assign projects to clients.
+- Assign team members.
+- Set deadlines.
+- Create tasks.
+- Set task priorities.
+- Update progress.
+- Upload deliverables.
+- Add notes.
+- Mark tasks completed.
+
+Every change must appear in the relevant client dashboard.
+
+## Daily Work Updates
+
+Create a daily reporting form for Admin and team members.
+
+Fields:
+
+- Client.
+- Project.
+- Service category.
+- Task title.
+- Description.
+- Work completed.
+- Work status.
+- Time spent.
+- Attachments.
+- Internal notes.
+- Client-visible notes.
+- Date.
+
+Allow Admin to publish daily, weekly and monthly reports.
+
+Internal notes must never be visible to clients.
+
+## Payment Management
+
+Admin can:
+
+- Create invoices.
+- Send invoices.
+- Verify manual payments.
+- Approve or reject payment proofs.
+- Record cash payments.
+- Record bank transfers.
+- Set due dates.
+- Add late payment notes.
+- Apply discounts.
+- Track outstanding balances.
+- Download receipts.
+- View transaction history.
+
+Create automated payment reminders.
+
+## Website Content Management
+
+The Super Admin must control the complete public website without editing code.
+
+Create CMS modules for:
+
+- Header.
+- Footer.
+- Logo.
+- Favicon.
+- Navigation menus.
+- WhatsApp number.
+- Email address.
+- Phone number.
+- Business address.
+- Homepage sections.
+- About page.
+- Services.
+- Service detail pages.
+- Portfolio.
+- Team.
+- Testimonials.
+- FAQs.
+- Pricing.
+- Blog.
+- Contact page.
+- Privacy Policy.
+- Terms and Conditions.
+
+Allow:
+
+- Add.
+- Edit.
+- Delete.
+- Reorder.
+- Publish.
+- Unpublish.
+- Draft.
+- Preview.
+
+Create a media library for images, documents and videos.
+
+## SEO Management
+
+Build a complete SEO control panel.
+
+Admin can edit:
+
+- Meta title.
+- Meta description.
+- Focus keyword.
+- Canonical URL.
+- Open Graph title.
+- Open Graph image.
+- Robots settings.
+- Schema markup.
+- Image alt text.
+- Internal links.
+
+Include:
+- Sitemap management.
+- Redirect management.
+- Indexing status fields.
+- Robots.txt editor.
+- SEO audit checklist.
+
+Do not automatically change existing slugs.
+
+## Lead Management / CRM
+
+Create a CRM module.
+
+Capture leads from:
+
+- Contact forms.
+- Package purchases.
+- WhatsApp inquiries.
+- Website forms.
+- Manual entries.
+
+Lead statuses:
+
+- New.
+- Contacted.
+- Qualified.
+- Proposal Sent.
+- Negotiation.
+- Converted.
+- Lost.
+
+Allow Admin to assign leads to team members and add follow-up reminders.
+
+## Notification Management
+
+Admin can send notifications to:
+
+- All clients.
+- Selected clients.
+- Individual clients.
+- Team members.
+
+Notification types:
+
+- Payment reminders.
+- New invoices.
+- Project updates.
+- Task completed.
+- Approval required.
+- New reports.
+- Important announcements.
+
+Support in-app notifications and email notifications.
+
+## Team Management
+
+Create team accounts with different permissions.
+
+Roles:
+
+- Super Admin.
+- Admin.
+- Project Manager.
+- SEO Manager.
+- Social Media Manager.
+- Graphic Designer.
+- Web Developer.
+- Accountant.
+- Support Agent.
+
+Admin can:
+
+- Create employee accounts.
+- Assign roles.
+- Assign clients.
+- Assign projects.
+- Assign daily tasks.
+- Track completed work.
+- Monitor deadlines.
+- View team activity.
+
+Each employee should only access the modules and client information necessary for their job.
+
+---
+
+# PART 9: SUPPORT SYSTEM AND AI AGENT
+
+Create a professional support center.
+
+## AI Support Agent
+
+Add an AI chat assistant for clients.
+
+The AI should answer questions about:
+
+- ADGO Digital services.
+- Packages.
+- Payment schedules.
+- Project progress.
+- Reports.
+- General support.
+
+The AI must only access information that the authenticated client is authorized to see.
+
+It must not expose confidential information.
+
+It should be able to:
+
+- Create support tickets.
+- Identify the client's issue.
+- Answer common questions.
+- Direct the user to relevant dashboard sections.
+- Escalate unresolved issues to a human agent.
+
+Connect an LLM provider through a secure backend API.
+
+Never expose API keys in frontend code.
+
+## Live Support
+
+Create:
+
+- Live chat.
+- Online/offline status.
+- Support agent assignment.
+- Conversation history.
+- File attachments.
+- Ticket creation.
+
+If no human agent is available, show a message and allow the client to submit a support ticket.
+
+---
+
+# PART 10: WHATSAPP INTEGRATION
+
+Add WhatsApp integration throughout the platform.
+
+Include:
+
+- Floating WhatsApp button.
+- WhatsApp contact CTA.
+- Package inquiry buttons.
+- Lead notifications.
+- Payment reminder templates.
+- Client support links.
+
+Use configurable WhatsApp numbers.
+
+Support WhatsApp Business API integration where available.
+
+Do not claim a message was delivered unless the connected provider confirms it.
+
+---
+
+# PART 11: AUTOMATED WORKFLOWS
+
+Implement the following automated workflows.
+
+1. When a client purchases a package, create a client record.
+2. Create a project automatically.
+3. Generate the contract.
+4. Generate the initial invoice.
+5. Set the subscription start date.
+6. Set the first payment due date.
+7. Set the second payment due date 14 days later.
+8. Notify Admin about the new client.
+9. Notify the assigned project manager.
+10. Create default service tasks.
+11. When Admin publishes a report, notify the client.
+12. When a task is completed, update the client dashboard.
+13. When client approval is required, send a notification.
+14. When payment is verified, update the outstanding balance.
+15. Generate a payment receipt.
+16. Notify clients before payment deadlines.
+17. Notify Admin about overdue invoices.
+18. Generate monthly renewal invoices.
+19. Keep a complete project and payment history.
+
+Automations must be idempotent and must not create duplicate invoices, notifications or transactions.
+
+Allow Admin to pause or modify automation rules.
+
+---
+
+# PART 12: DATABASE ARCHITECTURE
+
+Use a scalable database structure.
+
+Recommended collections/tables:
+
+- users
+- roles
+- permissions
+- clients
+- business_profiles
+- packages
+- subscriptions
+- contracts
+- invoices
+- payments
+- payment_proofs
+- receipts
+- projects
+- project_services
+- tasks
+- daily_reports
+- weekly_reports
+- monthly_reports
+- credentials
+- documents
+- conversations
+- messages
+- notifications
+- support_tickets
+- leads
+- employees
+- service_pages
+- website_pages
+- blog_posts
+- blog_categories
+- portfolio_projects
+- testimonials
+- faqs
+- seo_metadata
+- media_library
+- activity_logs
+- audit_logs
+- automation_rules
+
+Use appropriate relationships and database indexes.
+
+Enforce ownership and role permissions at the backend level.
+
+Never rely on frontend-only authorization.
+
+---
+
+# PART 13: RECOMMENDED TECHNOLOGY STACK
+
+Build with a modern, maintainable and scalable architecture.
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Modern reusable components.
+- Accessible UI components.
+- Responsive layouts.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions.
+
+Hosting:
+- Firebase Hosting or an appropriate production hosting environment.
+- Cloud Functions for server-side operations.
+- CDN for static assets.
+
+Additional integrations:
+- Google OAuth.
+- Google Analytics.
+- Google Search Console.
+- Google Maps.
+- Email delivery provider.
+- WhatsApp Business API.
+- Payment gateway integrations.
+- PDF generation library.
+- AI API integration.
+
+Keep all secrets in environment variables or a secure secrets manager.
+
+Design the architecture so that additional integrations can be added later without rebuilding the application.
+
+If an alternative stack is technically more appropriate, explain why before implementation.
+
+---
+
+# PART 14: PERFORMANCE AND SECURITY
+
+Performance is a top priority.
+
+Target:
+- Excellent Core Web Vitals.
+- Fast mobile loading.
+- Lightweight JavaScript.
+- Minimal third-party scripts.
+- Optimized images.
+- WebP/AVIF support.
+- Lazy loading.
+- Code splitting.
+- Route-level loading.
+- Efficient caching.
+- CDN delivery.
+- Minimal layout shifts.
+
+Avoid unnecessary animation libraries and heavy components.
+
+Security requirements:
+
+- Secure authentication.
+- Role-based access control.
+- Server-side permission checks.
+- Firestore security rules.
+- Input validation.
+- Rate limiting.
+- CSRF protection where applicable.
+- XSS protection.
+- Secure file uploads.
+- File type validation.
+- Private storage.
+- Encrypted sensitive information.
+- Audit logging.
+- Database backups.
+- Password reset security.
+- Session management.
+
+Never expose private client information to other clients.
+
+Never expose secret API keys in browser code.
+
+---
+
+# PART 15: RESPONSIVE DESIGN
+
+The entire platform must work perfectly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phones.
+
+Public website:
+- Responsive navigation.
+- Mobile-friendly service cards.
+- Optimized hero.
+- Fast-loading images.
+
+Client dashboard:
+- Mobile sidebar drawer.
+- Responsive cards.
+- Mobile-friendly tables.
+- Touch-friendly buttons.
+- Easy file downloads.
+
+Admin dashboard:
+- Collapsible sidebar.
+- Responsive data tables.
+- Mobile-friendly forms.
+- Charts that adapt to screen size.
+
+Do not create separate disconnected versions of the system.
+
+---
+
+# PART 16: IMPORTANT UI/UX DETAILS
+
+Use a professional SaaS dashboard layout.
+
+Admin sidebar:
+
+- Overview
+- Clients
+- Leads
+- Packages
+- Subscriptions
+- Projects
+- Tasks
+- Daily Reports
+- Payments
+- Invoices
+- Contracts
+- Team
+- Support
+- Messages
+- Notifications
+- Website CMS
+- Services
+- Blog
+- Portfolio
+- SEO
+- Media Library
+- Integrations
+- Settings
+
+Client sidebar:
+
+- Overview
+- My Business
+- My Package
+- Project Progress
+- Tasks
+- Daily Reports
+- Weekly Reports
+- Monthly Reports
+- Payments
+- Invoices
+- Contracts
+- Documents
+- Credentials
+- Approvals
+- Messages
+- Support
+- Notifications
+- Account Settings
+
+Create attractive empty states, loading skeletons, success messages, error messages, confirmation dialogs and search functionality.
+
+---
+
+# PART 17: IMPLEMENTATION REQUIREMENTS
+
+Do not try to deliver everything as disconnected static pages.
+
+Build the application in logical modules.
+
+Phase 1:
+- Inspect existing website.
+- Crawl sitemap.
+- Create URL inventory.
+- Define design system.
+- Build public website.
+- Preserve existing routes.
+
+Phase 2:
+- Configure backend.
+- Database architecture.
+- Authentication.
+- User roles.
+- Client registration.
+- Client onboarding.
+
+Phase 3:
+- Client dashboard.
+- Contracts.
+- Payments.
+- Invoices.
+- PDF receipts.
+- Document management.
+
+Phase 4:
+- Super Admin.
+- Client management.
+- Project management.
+- Task management.
+- Reporting.
+- Team management.
+
+Phase 5:
+- Notifications.
+- Messaging.
+- Support tickets.
+- AI support.
+- WhatsApp integration.
+
+Phase 6:
+- SEO migration.
+- Performance optimization.
+- Security testing.
+- Mobile testing.
+- Deployment.
+
+After every phase, test the actual functionality before proceeding.
+
+Do not leave important buttons non-functional.
+
+Do not use fake database records as real business data.
+
+If an integration requires credentials, create its configuration interface and clearly mark it as awaiting connection.
+
+Provide seed data only in a clearly identified development environment.
+
+---
+
+# PART 18: FINAL ACCEPTANCE CRITERIA
+
+The final platform must meet all these conditions:
+
+1. Existing indexed URLs are preserved.
+2. The new website has a premium and professional UI.
+3. Website loads quickly on mobile.
+4. All public pages are editable through Admin.
+5. Visitors can register and purchase packages.
+6. Clients can complete business onboarding.
+7. Contracts are generated as PDFs.
+8. Clients can download their contracts.
+9. Payment schedules work correctly.
+10. Payment reminders work.
+11. Invoices and receipts generate correctly.
+12. Every client has a private dashboard.
+13. Daily, weekly and monthly reports work.
+14. Admin can update client project status.
+15. Clients can see real project progress.
+16. Clients can securely access their credentials.
+17. Clients can approve deliverables.
+18. Admin can manage all website content.
+19. Admin can manage SEO metadata.
+20. Admin can manage team permissions.
+21. Support and messaging work.
+22. Notifications work.
+23. AI support uses secure backend access.
+24. Database permissions prevent unauthorized access.
+25. All important forms and buttons work.
+26. No critical console errors.
+27. No broken routes.
+28. No fake performance metrics.
+29. All payment and financial records have an audit trail.
+30. The system is deployable to a real production environment.
+
+# FINAL INSTRUCTION
+
+Think like a professional SaaS product development company.
+
+Do not prioritize visual appearance over functionality.
+
+Do not build a simple demo.
+
+Do not skip the database.
+
+Do not skip security.
+
+Do not remove existing indexed pages.
+
+Create a beautiful, scalable, fast and fully functional digital agency ecosystem for ADGO Digital.
+
+Start by auditing the existing website and preparing the complete sitemap and technical implementation plan.
+
+Then build the platform step by step, with a working frontend, backend, database and integrations.
