@@ -211,19 +211,37 @@ export async function runOnboardingWorkflow(input: OnboardingInput) {
     const contractNumber = generateShortCode('ADGO-CTR');
     const paymentTermsText = `${depositPct}% advance (${pkg.currency} ${firstAmount.toLocaleString()}) due upon onboarding; remaining ${100 - depositPct}% (${pkg.currency} ${secondAmount.toLocaleString()}) due after ${pkg.second_payment_days} days (${secondDueDate}). ${pkg.billing_frequency === 'monthly' ? `Monthly renewal (${pkg.currency} ${total.toLocaleString()}) starts on ${renewalDate}.` : ''}`;
 
+    const fullAddress = [input.businessAddress || input.address, input.city, input.country]
+      .filter(Boolean)
+      .join(', ');
+    const clientEmailFinal = input.businessEmail || input.userEmail;
+    const clientWhatsappFinal = input.whatsapp || input.businessPhone || '';
+    const clientAdditions = (input.specialRequirements || '').trim();
+
     const bodyText = [
       `SERVICE AGREEMENT (${contractNumber})`,
-      `Effective Date: ${startDate}`,
-      `Agency: ${contractTpl.companyLegalName || 'ADGO Digital'} — ${contractTpl.companyAddress || 'Trade Center, Gulberg Greens, Islamabad'}`,
-      `Client: ${input.fullName} (${input.businessName}, ${input.city}, ${input.country})`,
-      `Package: ${pkg.name} — ${pkg.currency} ${total.toLocaleString()} (${pkg.billing_frequency})`,
-      `Payment Terms: ${paymentTermsText}`,
-      `Deliverables:\n${deliverables.map((d, idx) => `${idx + 1}. ${d}`).join('\n')}`,
-      `Responsibilities: Agency delivers contracted milestones and publishes transparent reports via the Client Portal; Client provides timely brand assets, credentials, and deliverable approvals.`,
-      `Revision Policy: ${contractTpl.revisionPolicy || 'Up to two revision rounds per deliverable batch.'}`,
-      `Cancellation Policy: ${contractTpl.cancellationPolicy || '14 days written notice before renewal date.'}`,
-      `Confidentiality: ${contractTpl.confidentialityClause || 'All client data and credentials remain strictly confidential.'}`,
-      `Electronic Acceptance: Signed by ${input.signerName} on ${now} from IP ${input.signerIp}.`,
+      `Effective Date: ${startDate} | Renewal Date: ${renewalDate}`,
+      `Agency: ${contractTpl.companyLegalName || 'ADGO Digital (Pvt.) Ltd.'} — ${contractTpl.companyAddress || 'Trade Center, Gulberg Greens, Islamabad'}`,
+      [
+        `Client Name: ${input.fullName}`,
+        `Package Name: ${pkg.name} (${pkg.currency} ${total.toLocaleString()} / ${pkg.billing_frequency})`,
+        `Business Name: ${input.businessName} (${input.businessCategory})`,
+        `Address: ${fullAddress}`,
+        `WhatsApp: ${clientWhatsappFinal}`,
+        `Email: ${clientEmailFinal}`,
+      ].join('\n'),
+      `Package Details & Investment Terms:\n${paymentTermsText}\nContract Duration: ${pkg.duration_months || 3} Month(s)\nComplete Package Deliverables:\n${deliverables.map((d, idx) => `${idx + 1}. ${d}`).join('\n')}`,
+      clientAdditions
+        ? `Client Addition / Special Requirements:\n${clientAdditions}`
+        : `Client Addition / Special Requirements:\nStandard package deliverables apply (no additional custom requirements requested).`,
+      [
+        `Terms & Conditions:`,
+        `1. Responsibilities: ADGO Digital delivers the contracted deliverables on milestone schedules and publishes transparent execution reports inside the Client Portal; the Client provides timely brand assets, account access, and feedback approvals.`,
+        `2. Revision Policy: ${contractTpl.revisionPolicy || 'Up to two revision rounds per deliverable batch.'}`,
+        `3. Cancellation Policy: ${contractTpl.cancellationPolicy || '14 days written notice before renewal date.'}`,
+        `4. Confidentiality: ${contractTpl.confidentialityClause || 'All client data and credentials remain strictly confidential.'}`,
+      ].join('\n'),
+      `Authorized Execution:\nCompany Authorized Signatory: ${contractTpl.companyLegalName || 'ADGO Digital (Pvt.) Ltd.'}\nClient Authorized Signatory: ${input.signerName} (${now} · IP ${input.signerIp})`,
     ].join('\n\n');
 
     if (rules.autoGenerateContract !== false) {

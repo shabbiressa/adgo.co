@@ -42,7 +42,14 @@ export async function GET(req: NextRequest) {
     dbQuery('SELECT * FROM tasks WHERE client_id = ? ORDER BY created_at DESC LIMIT 100', [client.id]),
     dbQuery('SELECT * FROM invoices WHERE client_id = ? ORDER BY due_date ASC', [client.id]),
     dbQuery('SELECT * FROM payments WHERE client_id = ? ORDER BY submitted_at DESC', [client.id]),
-    dbQuery('SELECT * FROM contracts WHERE client_id = ? ORDER BY created_at DESC', [client.id]),
+    dbQuery(
+      `SELECT ct.*, sub.special_requirements, sub.next_renewal_date, sub.duration_months
+       FROM contracts ct
+       LEFT JOIN subscriptions sub ON sub.id = ct.subscription_id
+       WHERE ct.client_id = ?
+       ORDER BY ct.created_at DESC`,
+      [client.id]
+    ),
     // Explicitly omit internal_notes so clients never receive internal agency notes
     dbQuery(
       `SELECT id, client_id, project_id, report_type, report_date, service_category, title, summary, metrics_json, work_completed, client_notes, is_published, created_at

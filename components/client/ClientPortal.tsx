@@ -177,6 +177,9 @@ interface ContractRecord {
   signed_at: string;
   signer_ip: string;
   status: string;
+  special_requirements?: string;
+  duration_months?: number;
+  next_renewal_date?: string;
 }
 
 interface ReportRecord {
@@ -1574,6 +1577,10 @@ export function ClientPortal() {
                                 client_name: client?.full_name || '',
                                 business_name: client?.business_name || '',
                                 client_email: client?.email || '',
+                                client_whatsapp: client?.whatsapp || '',
+                                client_address: [client?.address, client?.city, client?.country]
+                                  .filter(Boolean)
+                                  .join(', '),
                               })
                             }
                             className="inline-flex items-center gap-1 rounded border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
@@ -1651,6 +1658,14 @@ export function ClientPortal() {
                             signer_ip: c.signer_ip,
                             client_name: client?.full_name || '',
                             business_name: client?.business_name || '',
+                            client_email: client?.email || '',
+                            client_whatsapp: client?.whatsapp || '',
+                            client_address: [client?.address, client?.city, client?.country]
+                              .filter(Boolean)
+                              .join(', '),
+                            special_requirements: c.special_requirements || '',
+                            duration_months: c.duration_months,
+                            next_renewal_date: c.next_renewal_date,
                           })
                         }
                         className="inline-flex items-center gap-1.5 rounded-lg bg-[#161412] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2A2520]"

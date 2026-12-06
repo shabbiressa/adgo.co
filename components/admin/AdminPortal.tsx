@@ -43,7 +43,7 @@ import {
 } from 'lucide-react';
 import {useAuth} from '@/components/auth/AuthProvider';
 import {AdminLiveChatDesk} from '@/components/admin/AdminLiveChatDesk';
-import {downloadContractPdf} from '@/lib/pdf';
+import {downloadContractPdf, downloadInvoicePdf} from '@/lib/pdf';
 
 type AdminTab =
   | 'overview'
@@ -1806,6 +1806,7 @@ export function AdminPortal() {
                       <th className="px-4 py-3">Total / Paid</th>
                       <th className="px-4 py-3">Due</th>
                       <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Invoice PDF</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -1821,6 +1822,37 @@ export function AdminPortal() {
                         <td className="px-4 py-3 font-mono tabular-nums">{String(inv.due_date)}</td>
                         <td className="px-4 py-3">
                           <StatusTag value={String(inv.status)} />
+                        </td>
+                        <td className="px-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void downloadInvoicePdf({
+                                invoice_number: String(inv.invoice_number),
+                                package_name: String(inv.package_name),
+                                billing_period: String(inv.billing_period),
+                                installment_label: String(inv.installment_label),
+                                total_amount: Number(inv.total_amount),
+                                paid_amount: Number(inv.paid_amount),
+                                currency: String(inv.currency),
+                                due_date: String(inv.due_date),
+                                status: String(inv.status),
+                                client_name: String(inv.client_name || ''),
+                                business_name: String(inv.business_name || ''),
+                                client_email: String(inv.client_email || ''),
+                                client_whatsapp: String(inv.client_whatsapp || ''),
+                                client_address: [inv.client_address, inv.client_city, inv.client_country]
+                                  .filter(Boolean)
+                                  .map(String)
+                                  .join(', '),
+                                notes: inv.notes ? String(inv.notes) : undefined,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 rounded border border-[#D8CEC0] px-2.5 py-1 text-[11px] font-medium text-[#161412] hover:bg-[#FAF7F2]"
+                          >
+                            <Download className="h-3 w-3" />
+                            PDF
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -1874,6 +1906,13 @@ export function AdminPortal() {
                             signer_ip: String(c.signer_ip),
                             client_name: String(c.client_name || ''),
                             business_name: String(c.business_name || ''),
+                            client_email: String(c.client_email || ''),
+                            client_whatsapp: String(c.client_whatsapp || ''),
+                            client_address: [c.client_address, c.client_city, c.client_country]
+                              .filter(Boolean)
+                              .map(String)
+                              .join(', '),
+                            special_requirements: String(c.special_requirements || ''),
                           })
                         }
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"

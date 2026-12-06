@@ -6,7 +6,7 @@ import {CheckCircle2, Download, FileSignature} from 'lucide-react';
 import {SiteHeader} from '@/components/public/SiteHeader';
 import {SignaturePad} from '@/components/public/SignaturePad';
 import {useAuth} from '@/components/auth/AuthProvider';
-import {downloadContractPdf} from '@/lib/pdf';
+import {downloadContractPdf, getCompanyAuthorizedSignatureDataUrl} from '@/lib/pdf';
 
 interface PackageItem {
   id: string;
@@ -237,7 +237,7 @@ function OnboardingWizardInner() {
             <button
               type="button"
               onClick={() =>
-                downloadContractPdf({
+                void downloadContractPdf({
                   contract_number: completedResult.contractNumber,
                   version: 1,
                   package_name: selectedPackage.name,
@@ -246,13 +246,19 @@ function OnboardingWizardInner() {
                   payment_terms: `${selectedPackage.deposit_percent}% advance due upon onboarding, remaining ${100 - selectedPackage.deposit_percent}% due in ${selectedPackage.second_payment_days} days.`,
                   deliverables,
                   start_date: startDate,
-                  body_text: `Service Agreement ${completedResult.contractNumber} between ADGO Digital and ${businessName} (${fullName}) for ${selectedPackage.name}.`,
+                  body_text: `Service Agreement ${completedResult.contractNumber} between ADGO Digital (Pvt.) Ltd. and ${businessName} (${fullName}) for ${selectedPackage.name}.`,
                   signer_name: signerName,
                   signature_data_url: signatureDataUrl,
                   signed_at: new Date().toISOString(),
                   signer_ip: 'Verified Session',
                   client_name: fullName,
                   business_name: businessName,
+                  client_email: businessEmail || accountEmail,
+                  client_whatsapp: whatsapp,
+                  client_address: [businessAddress || address, city, country].filter(Boolean).join(', '),
+                  special_requirements: specialRequirements,
+                  billing_frequency: selectedPackage.billing_frequency,
+                  duration_months: selectedPackage.duration_months,
                 })
               }
               className="inline-flex items-center gap-2 rounded-lg border border-[#D8CEC0] px-4 py-2.5 text-sm font-medium text-[#161412] hover:bg-[#FAF7F2]"
@@ -625,18 +631,151 @@ function OnboardingWizardInner() {
                 <h2 className="text-lg font-bold text-[#161412]">4. Review & Electronic Service Agreement</h2>
               </div>
 
-              <div className="rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-4 text-xs text-[#3B3630] space-y-1.5">
-                <div><strong>Client:</strong> {fullName} ({accountEmail}) · {whatsapp}</div>
-                <div><strong>Business:</strong> {businessName} ({businessCategory}) · {city}, {country}</div>
-                <div><strong>Selected Package:</strong> {selectedPackage?.name} · Start Date: {startDate}</div>
-              </div>
+              {/* Live Official ADGO Letterhead Agreement Preview (Safe Middle Zone Only) */}
+              {selectedPackage && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#3B3630]">
+                      Official ADGO Letterhead Agreement Preview
+                    </span>
+                    <span className="text-[11px] text-[#7A7167]">
+                      Formatted inside header &amp; footer safe area
+                    </span>
+                  </div>
+                  <div
+                    className="relative mx-auto w-full max-w-[620px] aspect-[210/297] rounded-xl border border-[#D8CEC0] bg-white bg-cover bg-top bg-no-repeat shadow-sm overflow-hidden"
+                    style={{backgroundImage: "url('/images/adgo-letterhead.png')"}}
+                  >
+                    <div className="absolute inset-x-[7.5%] top-[19.5%] bottom-[9.5%] overflow-y-auto pr-1 text-[10.5px] leading-snug text-[#161412] space-y-2.5">
+                      <div className="flex items-baseline justify-between border-b border-[#B48453]/60 pb-1.5">
+                        <span className="font-bold tracking-wide text-xs text-[#161412]">
+                          SERVICE AGREEMENT
+                        </span>
+                        <span className="text-[9.5px] text-[#6E675F]">
+                          Effective: {startDate}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-1.5 rounded-lg border border-[#E6DDD0] bg-[#FAF7F2]/90 p-2.5 sm:grid-cols-2 text-[10px]">
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">Client Name:</span>{' '}
+                          <span className="font-medium">{fullName || '-'}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">Package Name:</span>{' '}
+                          <span className="font-medium">{selectedPackage.name}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">Business Name:</span>{' '}
+                          <span className="font-medium">{businessName || '-'}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">WhatsApp:</span>{' '}
+                          <span className="font-medium">{whatsapp || '-'}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">Email:</span>{' '}
+                          <span className="font-medium break-all">{businessEmail || accountEmail || '-'}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-[#7A7167]">Address:</span>{' '}
+                          <span className="font-medium">
+                            {[businessAddress || address, city, country].filter(Boolean).join(', ') || '-'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="font-bold text-[10px] uppercase tracking-wide text-[#9A6F42]">
+                          Complete Package Details
+                        </div>
+                        <div className="text-[10px] text-[#3B3630]">
+                          <strong>{selectedPackage.name}</strong> — {selectedPackage.currency}{' '}
+                          {Number(selectedPackage.monthly_price).toLocaleString()} / {selectedPackage.billing_frequency} (
+                          {selectedPackage.deposit_percent}% advance due now,{' '}
+                          {100 - selectedPackage.deposit_percent}% after {selectedPackage.second_payment_days} days)
+                        </div>
+                        <ul className="grid grid-cols-1 gap-0.5 pl-3 list-disc text-[9.5px] text-[#3B3630]">
+                          {(JSON.parse(selectedPackage.deliverables_json || '[]') as string[]).map((d, i) => (
+                            <li key={i}>{d}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {specialRequirements.trim() && (
+                        <div className="rounded-md border border-[#B48453]/50 bg-[#FDF9F3]/95 p-2">
+                          <div className="font-bold text-[9.5px] uppercase text-[#9A6F42]">
+                            Client Addition / Special Requirements
+                          </div>
+                          <p className="mt-0.5 whitespace-pre-line text-[9.5px] text-[#161412]">
+                            {specialRequirements}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="space-y-0.5 text-[9px] text-[#4A453F]">
+                        <div className="font-bold uppercase text-[#161412]">Terms &amp; Conditions</div>
+                        <p>
+                          1. Agency executes contracted deliverables &amp; publishes Client Portal reports; Client provides assets &amp; approvals. 2. Up to two (2) revision rounds per deliverable batch. 3. 14 days written notice before renewal for cancellation. 4. All client credentials &amp; business data remain strictly confidential.
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <div className="rounded border border-[#E6DDD0] bg-[#FAF7F2]/95 p-2">
+                          <div className="text-[8.5px] font-bold uppercase text-[#9A6F42]">
+                            Company Authorized Signature
+                          </div>
+                          <div className="my-1 flex h-9 items-center">
+                            {getCompanyAuthorizedSignatureDataUrl() ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={getCompanyAuthorizedSignatureDataUrl()}
+                                alt="ADGO Authorized Signature"
+                                className="h-9 w-auto object-contain"
+                              />
+                            ) : (
+                              <span className="text-[9px] italic text-[#7A7167]">ADGO Authorized Signatory</span>
+                            )}
+                          </div>
+                          <div className="border-t border-[#B48453]/60 pt-1 text-[8.5px] font-semibold text-[#161412]">
+                            ADGO Digital (Pvt.) Ltd.
+                          </div>
+                        </div>
+                        <div className="rounded border border-[#E6DDD0] bg-[#FAF7F2]/95 p-2">
+                          <div className="text-[8.5px] font-bold uppercase text-[#9A6F42]">
+                            Client Authorized Signature
+                          </div>
+                          <div className="my-1 flex h-9 items-center">
+                            {signatureDataUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={signatureDataUrl}
+                                alt="Client Signature"
+                                className="h-9 w-auto object-contain"
+                              />
+                            ) : (
+                              <span className="text-[9px] italic text-[#7A7167]">Draw signature below...</span>
+                            )}
+                          </div>
+                          <div className="border-t border-[#B48453]/60 pt-1 text-[8.5px] font-semibold text-[#161412]">
+                            {signerName || fullName || 'Authorized Signatory'}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#3B3630]">Special Requirements (Optional)</label>
+                <label className="mb-1 block text-xs font-medium text-[#3B3630]">
+                  Client Addition / Special Requirements (Optional — printed on signed letterhead if needed)
+                </label>
                 <textarea
                   rows={2}
                   value={specialRequirements}
                   onChange={(e) => setSpecialRequirements(e.target.value)}
+                  placeholder="Add any custom deliverables, notes, or timeline additions you want included on the agreement..."
                   className="w-full rounded-lg border border-[#D8CEC0] px-3.5 py-2 text-sm focus:border-[#B48453] focus:outline-none"
                 />
               </div>

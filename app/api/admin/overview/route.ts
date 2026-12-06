@@ -44,11 +44,19 @@ export async function GET(req: NextRequest) {
     dbQuery('SELECT * FROM packages ORDER BY sort_order ASC'),
     dbQuery('SELECT * FROM subscriptions ORDER BY created_at DESC'),
     dbQuery(
-      `SELECT ct.*, cl.business_name, cl.full_name as client_name
-       FROM contracts ct LEFT JOIN clients cl ON cl.id = ct.client_id ORDER BY ct.created_at DESC`
+      `SELECT ct.*, cl.business_name, cl.full_name as client_name,
+              cl.email as client_email, cl.whatsapp as client_whatsapp,
+              cl.address as client_address, cl.city as client_city, cl.country as client_country,
+              sub.special_requirements
+       FROM contracts ct
+       LEFT JOIN clients cl ON cl.id = ct.client_id
+       LEFT JOIN subscriptions sub ON sub.id = ct.subscription_id
+       ORDER BY ct.created_at DESC`
     ),
     dbQuery(
-      `SELECT inv.*, cl.business_name, cl.full_name as client_name, cl.email as client_email
+      `SELECT inv.*, cl.business_name, cl.full_name as client_name, cl.email as client_email,
+              cl.whatsapp as client_whatsapp, cl.address as client_address,
+              cl.city as client_city, cl.country as client_country
        FROM invoices inv LEFT JOIN clients cl ON cl.id = inv.client_id ORDER BY inv.due_date ASC`
     ),
     dbQuery(
