@@ -1,5 +1,4 @@
 {
-  "/admin/page": "app/admin/page.js",
-  "/client/dashboard/page": "app/client/dashboard/page.js",
+  "/api/public/site/route": "app/api/public/site/route.js",
   "/page": "app/page.js"
 }

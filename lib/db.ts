@@ -71,6 +71,33 @@ async function getMysqlPool(): Promise<Pool> {
 
 async function getSqliteDb(): Promise<SqliteDb> {
   if (!globalThis.__adgoSqliteDb) {
+    const g = globalThis as typeof globalThis & {__adgoSqliteWarnFiltered?: boolean};
+    if (!g.__adgoSqliteWarnFiltered) {
+      g.__adgoSqliteWarnFiltered = true;
+      const origEmitWarning = process.emitWarning.bind(process);
+      process.emitWarning = ((warning: string | Error, ...args: unknown[]) => {
+        const msg = typeof warning === 'string' ? warning : warning?.message || '';
+        const name = typeof warning === 'object' && warning ? warning.name : String(args[0] || '');
+        if (name === 'ExperimentalWarning' && msg.includes('SQLite')) {
+          return;
+        }
+        return (origEmitWarning as (...a: unknown[]) => void)(warning, ...args);
+      }) as typeof process.emitWarning;
+
+      const origEmit = process.emit.bind(process);
+      process.emit = ((event: string | symbol, ...args: unknown[]) => {
+        if (event === 'warning') {
+          const w = args[0] as {name?: string; message?: string} | string | undefined;
+          const name = typeof w === 'object' && w ? w.name || '' : '';
+          const msg = typeof w === 'string' ? w : w?.message || '';
+          if (name === 'ExperimentalWarning' && msg.includes('SQLite')) {
+            return false;
+          }
+        }
+        return (origEmit as (...a: unknown[]) => boolean)(event, ...args);
+      }) as typeof process.emit;
+    }
+
     const dataDir = path.join(process.cwd(), 'data');
     if (!fs.existsSync(dataDir)) {
       fs.mkdirSync(dataDir, {recursive: true});

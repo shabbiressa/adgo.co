@@ -11,7 +11,13 @@ export default function createNextConfig(phase: string): NextConfig {
     typescript: {
       ignoreBuildErrors: false,
     },
-    serverExternalPackages: ['node:sqlite', 'mysql2'],
+    serverExternalPackages: ['node:sqlite', 'mysql2', '@google/genai', 'nodemailer'],
+    outputFileTracingExcludes: {
+      '*': ['./public/assets/**', './data/**', './.next-dev/**', './dist/**', './src/**'],
+    },
+    experimental: {
+      webpackMemoryOptimizations: true,
+    },
     images: {
       remotePatterns: [
         {
@@ -22,7 +28,6 @@ export default function createNextConfig(phase: string): NextConfig {
         },
       ],
     },
-    transpilePackages: ['motion'],
     webpack: (config, {dev, isServer}) => {
       if (dev && process.env.DISABLE_HMR === 'true') {
         config.watchOptions = {

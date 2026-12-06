@@ -1,6 +1,15 @@
 'use client';
 
-import {jsPDF} from 'jspdf';
+import type {jsPDF as JsPdfClass} from 'jspdf';
+
+let cachedJsPdfCtor: typeof JsPdfClass | null = null;
+async function getJsPdfConstructor(): Promise<typeof JsPdfClass> {
+  if (!cachedJsPdfCtor) {
+    const mod = await import('jspdf');
+    cachedJsPdfCtor = mod.jsPDF;
+  }
+  return cachedJsPdfCtor;
+}
 
 const SAFE_MARGIN_X = 46;
 const SAFE_TOP_Y = 166; // Strictly below letterhead header (ends ~155pt)
@@ -101,7 +110,7 @@ export function getCompanyAuthorizedSignatureDataUrl(): string {
   }
 }
 
-function drawLetterheadBackground(doc: jsPDF, bgDataUrl: string | null) {
+function drawLetterheadBackground(doc: JsPdfClass, bgDataUrl: string | null) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
 
@@ -131,7 +140,7 @@ function drawLetterheadBackground(doc: jsPDF, bgDataUrl: string | null) {
 }
 
 function ensureSpace(
-  doc: jsPDF,
+  doc: JsPdfClass,
   currentY: number,
   neededHeight: number,
   bgDataUrl: string | null
@@ -144,7 +153,7 @@ function ensureSpace(
   return SAFE_TOP_Y;
 }
 
-function addPageNumbersAboveFooter(doc: jsPDF) {
+function addPageNumbersAboveFooter(doc: JsPdfClass) {
   const totalPages = doc.getNumberOfPages();
   if (totalPages <= 1) return;
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -159,7 +168,7 @@ function addPageNumbersAboveFooter(doc: jsPDF) {
   }
 }
 
-function drawSectionHeading(doc: jsPDF, title: string, y: number): number {
+function drawSectionHeading(doc: JsPdfClass, title: string, y: number): number {
   doc.setFillColor(180, 132, 83);
   doc.rect(SAFE_MARGIN_X, y - 9, 3.5, 11, 'F');
   doc.setFont('helvetica', 'bold');
@@ -216,10 +225,10 @@ function extractClientAdditions(bodyText: string, explicit?: string): string {
 }
 
 export async function downloadContractPdf(c: ContractPdfData): Promise<void> {
-  const bgDataUrl = await getLetterheadDataUrl();
+  const [JsPdf, bgDataUrl] = await Promise.all([getJsPdfConstructor(), getLetterheadDataUrl()]);
   const companySigUrl = getCompanyAuthorizedSignatureDataUrl();
 
-  const doc = new jsPDF({unit: 'pt', format: 'a4'});
+  const doc = new JsPdf({unit: 'pt', format: 'a4'});
   const pageWidth = doc.internal.pageSize.getWidth();
   const maxWidth = pageWidth - SAFE_MARGIN_X * 2;
 
@@ -505,10 +514,10 @@ export interface InvoicePdfData {
 }
 
 export async function downloadInvoicePdf(inv: InvoicePdfData): Promise<void> {
-  const bgDataUrl = await getLetterheadDataUrl();
+  const [JsPdf, bgDataUrl] = await Promise.all([getJsPdfConstructor(), getLetterheadDataUrl()]);
   const companySigUrl = getCompanyAuthorizedSignatureDataUrl();
 
-  const doc = new jsPDF({unit: 'pt', format: 'a4'});
+  const doc = new JsPdf({unit: 'pt', format: 'a4'});
   const pageWidth = doc.internal.pageSize.getWidth();
   const maxWidth = pageWidth - SAFE_MARGIN_X * 2;
 
@@ -748,10 +757,10 @@ export interface ReceiptPdfData {
 }
 
 export async function downloadReceiptPdf(rec: ReceiptPdfData): Promise<void> {
-  const bgDataUrl = await getLetterheadDataUrl();
+  const [JsPdf, bgDataUrl] = await Promise.all([getJsPdfConstructor(), getLetterheadDataUrl()]);
   const companySigUrl = getCompanyAuthorizedSignatureDataUrl();
 
-  const doc = new jsPDF({unit: 'pt', format: 'a4'});
+  const doc = new JsPdf({unit: 'pt', format: 'a4'});
   const pageWidth = doc.internal.pageSize.getWidth();
   const maxWidth = pageWidth - SAFE_MARGIN_X * 2;
 
@@ -835,9 +844,9 @@ export interface ReportPdfData {
 }
 
 export async function downloadReportPdf(rep: ReportPdfData): Promise<void> {
-  const bgDataUrl = await getLetterheadDataUrl();
+  const [JsPdf, bgDataUrl] = await Promise.all([getJsPdfConstructor(), getLetterheadDataUrl()]);
 
-  const doc = new jsPDF({unit: 'pt', format: 'a4'});
+  const doc = new JsPdf({unit: 'pt', format: 'a4'});
   const pageWidth = doc.internal.pageSize.getWidth();
   const maxWidth = pageWidth - SAFE_MARGIN_X * 2;
 
